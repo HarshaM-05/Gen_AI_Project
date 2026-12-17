@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz – QuizCraft AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="quiz">
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="{{ url_for('restart_quiz') }}" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M9 10h6" />
+            <path d="M9 14h4" />
+          </svg>
+        </span>
+        <span>QuizCraft AI</span>
+      </a>
+      <a href="{{ url_for('restart_quiz') }}" class="btn btn-outline btn-sm">Upload New PDF</a>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card quiz-card">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span class="badge badge-blue" title="{{ filename }}">{{ filename }}</span>
+          <span class="badge badge-light">{{ difficulty }}</span>
+        </div>
+        <div class="quiz-counter-row">
+          <span id="questionCounter" class="question-counter">Question 1 of {{ questions|length }}</span>
+          <span id="answeredCounter" class="answered-counter">0 answered</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="question-body">
+        <h2 id="questionText" class="question-text"></h2>
+        <div id="optionsContainer" class="options-list" role="radiogroup" aria-label="Answer options"></div>
+      </div>
+
+      <div id="quizErrorAlert" class="alert alert-error hidden" role="alert"></div>
+
+      <div class="quiz-footer">
+        <button type="button" id="prevBtn" class="btn btn-outline">Previous</button>
+        <div class="quiz-footer-right">
+          <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+          <button type="button" id="submitQuizBtn" class="btn btn-primary hidden">
+            <span id="submitBtnText">Submit Quiz</span>
+            <span id="submitSpinner" class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script id="quizData" type="application/json">{{ questions | tojson }}</script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

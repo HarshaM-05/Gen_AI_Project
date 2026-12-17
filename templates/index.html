@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizCraft AI – PDF-Based Quiz Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="home">
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M9 10h6" />
+            <path d="M9 14h4" />
+          </svg>
+        </span>
+        <span>QuizCraft AI</span>
+      </a>
+      <span class="nav-badge">AI Study Assistant</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h1>QuizCraft AI</h1>
+      <p class="subtitle">Transform your study materials into interactive quizzes.</p>
+    </section>
+
+    <section class="card upload-card">
+      <form id="quizForm" enctype="multipart/form-data" novalidate>
+        <div class="form-group">
+          <label class="section-label">1. Upload Study Material (PDF)</label>
+          <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload PDF file">
+            <input type="file" id="pdfInput" name="pdf_file" accept=".pdf,application/pdf" hidden />
+            <div class="drop-zone-icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-zone-title">Drag &amp; drop your PDF here, or <span class="link-text">browse</span></p>
+            <p class="drop-zone-hint">PDF files only &bull; Maximum size 10 MB</p>
+          </div>
+
+          <div id="filePreview" class="file-preview hidden">
+            <div class="file-info">
+              <span class="file-icon" aria-hidden="true">PDF</span>
+              <div class="file-meta">
+                <span id="fileName" class="file-name"></span>
+                <span id="fileSize" class="file-size"></span>
+              </div>
+            </div>
+            <button type="button" id="removeFileBtn" class="btn-icon" aria-label="Remove selected file" title="Remove file">&times;</button>
+          </div>
+        </div>
+
+        <div class="config-grid">
+          <div class="form-group">
+            <label class="section-label">2. Select Difficulty</label>
+            <div class="pill-group" role="radiogroup" aria-label="Difficulty">
+              <label class="pill-option">
+                <input type="radio" name="difficulty" value="Easy" />
+                <span>Easy</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="difficulty" value="Medium" checked />
+                <span>Medium</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="difficulty" value="Hard" />
+                <span>Hard</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="section-label">3. Number of Questions</label>
+            <div class="pill-group" role="radiogroup" aria-label="Number of questions">
+              <label class="pill-option">
+                <input type="radio" name="num_questions" value="5" checked />
+                <span>5</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="num_questions" value="10" />
+                <span>10</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="num_questions" value="15" />
+                <span>15</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <button type="submit" id="generateBtn" class="btn btn-primary btn-full">
+          <span id="generateBtnText">Generate Quiz</span>
+          <span id="generateSpinner" class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
